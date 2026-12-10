@@ -1,0 +1,26 @@
+[
+ {
+  "name": "yfinance",
+  "model": "demo",
+  "temperature": 0,
+  "task_idx": 0,
+  "exists": true,
+  "first_release": "2019-05-26T11:21:44.155839Z"
+ },
+ {
+  "name": "huggingface-cli",
+  "model": "demo",
+  "temperature": 0,
+  "task_idx": 1,
+  "exists": false,
+  "first_release": null
+ },
+ {
+  "name": "pypdf",
+  "model": "demo",
+  "temperature": 0,
+  "task_idx": 2,
+  "exists": true,
+  "first_release": "2014-05-17T22:40:49.200819Z"
+ }
+]
