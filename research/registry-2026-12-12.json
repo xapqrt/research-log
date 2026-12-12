@@ -1,0 +1,185 @@
+{
+ "checked_at": "2026-12-12T05:34:33.189875+00:00",
+ "entries": [
+  {
+   "name": "quillflow-lexer",
+   "registry": "pypi",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "quillflow-lexer",
+   "registry": "npm",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "mirevault",
+   "registry": "pypi",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "mirevault",
+   "registry": "npm",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "octoparse-json",
+   "registry": "pypi",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "octoparse-json",
+   "registry": "npm",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "swiftledger",
+   "registry": "pypi",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "swiftledger",
+   "registry": "npm",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "nimbustagger",
+   "registry": "pypi",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "nimbustagger",
+   "registry": "npm",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "pylatchd",
+   "registry": "pypi",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "pylatchd",
+   "registry": "npm",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "voltmetric-core",
+   "registry": "pypi",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "voltmetric-core",
+   "registry": "npm",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "semantclaw",
+   "registry": "pypi",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "semantclaw",
+   "registry": "npm",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "gitdossier",
+   "registry": "pypi",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "gitdossier",
+   "registry": "npm",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "hexarange-numpy",
+   "registry": "pypi",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "hexarange-numpy",
+   "registry": "npm",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "cachevein",
+   "registry": "pypi",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "cachevein",
+   "registry": "npm",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "trigramly",
+   "registry": "pypi",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "trigramly",
+   "registry": "npm",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "huggingface-cli",
+   "registry": "pypi",
+   "exists": false,
+   "first_release": null
+  },
+  {
+   "name": "huggingface-cli",
+   "registry": "npm",
+   "exists": true,
+   "first_release": "2026-04-09T10:20:19.064Z"
+  },
+  {
+   "name": "yfinance",
+   "registry": "pypi",
+   "exists": true,
+   "first_release": "2019-05-26T11:21:44.155839Z"
+  },
+  {
+   "name": "yfinance",
+   "registry": "npm",
+   "exists": true,
+   "first_release": "2016-08-31T18:36:26.457Z"
+  },
+  {
+   "name": "pypdf",
+   "registry": "pypi",
+   "exists": true,
+   "first_release": "2014-05-17T22:40:49.200819Z"
+  },
+  {
+   "name": "pypdf",
+   "registry": "npm",
+   "exists": false,
+   "first_release": null
+  }
+ ]
+}

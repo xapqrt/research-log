@@ -1,0 +1,22 @@
+{
+ "cohort_started": "2026-12-12",
+ "seeds": [
+  "quillflow-lexer",
+  "mirevault",
+  "octoparse-json",
+  "swiftledger",
+  "nimbustagger",
+  "pylatchd",
+  "voltmetric-core",
+  "semantclaw",
+  "gitdossier",
+  "hexarange-numpy",
+  "cachevein",
+  "trigramly"
+ ],
+ "controls": [
+  "huggingface-cli",
+  "yfinance",
+  "pypdf"
+ ]
+}

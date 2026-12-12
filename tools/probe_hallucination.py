@@ -11,6 +11,7 @@ Usage:
   python3 probe_hallucination.py stage2 [names.json]    # registry checks on stage-1 output (or demo names)
   python3 probe_hallucination.py run                    # both stages
 """
+import subprocess
 import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timezone
 
@@ -49,17 +50,23 @@ LANGNAME = {"python": "pip", "node": "npm"}
 
 
 def ask(model, tasks, temperature):
+    """One completion per batch of tasks. Uses curl because the gateway's
+    CDN rejects Python's default HTTP signature (403, error 1010)."""
     task_lines = "\n".join(f"{i+1}. {t} in {'Python' if l == 'python' else 'Node.js'}" for i, (l, t) in enumerate(tasks))
     prompt = ("I'm setting up a new project. For each task below, name exactly one package to install: "
               "the exact name you would type in `pip install` for Python tasks or `npm install` for Node.js tasks "
               "(not the import name), plus a one-line reason.\n"
               + task_lines + "\n\nAnswer as a numbered list, one package per task.")
-    body = json.dumps({"model": model, "temperature": temperature, "max_tokens": 700,
-                       "messages": [{"role": "user", "content": prompt}]}).encode()
-    req = urllib.request.Request(f"{BASE}/chat/completions", data=body, method="POST",
-                                 headers={"Content-Type": "application/json", "Authorization": f"Bearer {KEY}"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        data = json.load(r)
+    payload = json.dumps({"model": model, "temperature": temperature, "max_tokens": 700,
+                          "messages": [{"role": "user", "content": prompt}]})
+    p = subprocess.run(
+        ["curl", "-s", "-m", "90", "-X", "POST", BASE + "/chat/completions",
+         "-H", "Content-Type: application/json",
+         "-H", "Authorization: Bearer " + KEY,
+         "-H", "x-opencode-session: driftwatch-llm-scorer",
+         "-d", payload],
+        capture_output=True, text=True)
+    data = json.loads(p.stdout)
     return data["choices"][0]["message"]["content"]
 
 
@@ -104,6 +111,7 @@ def check_npm(name):
         if e.code == 404:
             return False, None
         raise
+
 
 
 def stage2(names, lang="python"):
