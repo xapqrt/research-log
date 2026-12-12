@@ -1,6 +1,6 @@
 # Day three: the probes finally ran, and the free tier answered clean
 
-*Dec 12, 2026 · watch: package hallucination / slopsquatting · [note 003](research/2026-12-11-huggingface-cli-day-two.md) · [note 002](research/2026-12-10-package-hallucination-probe-harness.md) · [note 001](research/2026-12-09-agent-security-open-gaps.md)*
+*Dec 12, 2026 · watch: package hallucination / slopsquatting · [note 003](research/2026-12-11-huggingface-cli-day-two.md) · [note 002](research/2026-12-10-package-hallucination-free-tier.md) · [note 001](research/2026-12-09-agent-security-open-gaps.md)*
 
 The model lane is open again. Two days of 429s and an empty paid balance, and today the probe harness ran end to end on a free-tier flash model. Short version: zero genuine package hallucinations in the first 20-task run.
 
