@@ -16,17 +16,16 @@ parity nearly equals sector identity, so a global permutation underestimates the
 
 ## Test 2: the honest control still says yes
 
-Re-running with the parity labels shuffled inside each sector (2,000 draws, seed 20261217):
-z +5.37, p = 0.0005. The alternation survives sector composition, which looked like real
-evidence for 6.85414 d as the fundamental. One more control before believing it.
+Re-running with parity labels shuffled inside each sector (2,000 draws, seed 20261217):
+z +5.37, p = 0.0005, which looked like real evidence for 6.85414 d as the fundamental.
+One more control before believing it.
 
 ## Test 3: the control that voids the test
 
-Running the same odd/even test at 6.85414 d itself: z +27.9 (null 0.00055 +/- 0.00012). If
-6.85414 d were the fundamental, its own odd/even folds should agree — instead they differ
-even harder. And the odd-cycle fold vs even-cycle fold at 13.708 d correlates best at a phase
-shift of 0.1, not the 0.5 a clean doubled fundamental predicts. Alternation at every period
-you test is not alternation; it is epoch-level structure.
+The same test at 6.85414 d itself: z +27.9 (null 0.00055 +/- 0.00012). If 6.85414 d
+were the fundamental, its own odd/even folds should agree — instead they differ even harder.
+The odd vs even fold at 13.708 d correlates best at a phase shift of 0.1, not the 0.5 a clean
+doubled fundamental predicts. Alternation at every period is epoch-level structure.
 
 ## Test 4: per-sector periodograms name the structure
 
@@ -34,8 +33,8 @@ Running Lomb-Scargle per sector in the 6-16 d window: sector 1 peaks at 13.33 d 
 fold amp 0.0042), sector 28 at 13.96 d (power 0.19, amp 0.0010), sector 68 at 13.49 d (power
 0.68, amp 0.0036), sector 95 at 13.96 d (power 0.84, amp 0.0051). The peak period drifts by
 about half a day between epochs and the amplitude spreads five-fold. The pooled 13.70828 d
-pick is a blend of epoch-varying shapes, and the odd/even alternation is epoch structure
-shining through any fold — Blazhko-like amplitude/period modulation or a close-period blend.
+pick is a blend of epoch-varying shapes; the odd/even alternation is epoch structure shining
+through any fold.
 
 ## Where this lands
 
