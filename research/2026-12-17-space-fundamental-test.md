@@ -17,8 +17,8 @@ parity nearly equals sector identity, so a global permutation underestimates the
 ## Test 2: the honest control still says yes
 
 Re-running with parity labels shuffled inside each sector (2,000 draws, seed 20261217):
-z +5.37, p = 0.0005, which looked like real evidence for 6.85414 d as the fundamental.
-One more control first.
+z +5.37, p = 0.0005, which looked like real evidence for 6.85414 d.
+One more control:
 
 ## Test 3: the control that voids the test
 
