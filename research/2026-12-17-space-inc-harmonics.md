@@ -1,6 +1,6 @@
-# Inconclusive harmonics, closed: 38 stars re-folded, four recorded periods fail every test
+# Inconclusive harmonics, closed: 38 stars re-folded, five recorded periods fail every test
 
-The Dec 16 recheck of all 77 sweep-flagged periods settled most of them, but 38 stayed inconclusive. A sharper harmonics-based test has now closed on all 38, and follow-up checks pruned its own winners: of six stars that first resolved as "real differs", four survive every test run since, two are contested, and the rest stay inconclusive.
+The Dec 16 recheck of all 77 sweep-flagged periods settled most of them, but 38 stayed inconclusive. A sharper harmonics-based test has now closed on all 38, and follow-up checks pruned its own winners, then the evening redo flipped two contested rows back to real and demoted one survivor. Five stars end the day resolved as real differs; the rest stay inconclusive.
 
 ## The test
 
@@ -8,22 +8,32 @@ For each star the candidates are the recorded period and each sector's best pick
 
 ## The results
 
-All 38 stars have an analyzed row. The last two were filled by an open-items pass: 265487565's sweep signal is weak outright (best fold pick 0.042 d, amplitude 1024 ppm, false-alarm probability 0.87), and 149216532's near-exactly-two-times candidate loses to its recorded period by 10.6 BIC in a shape-aware fit. The first pass resolved six as real differs: 350953826 (pick 18.288603 d vs recorded 0.489189 d), 309658011 (15.0 vs 0.778927), 197571048 (13.708280 vs 0.582766), 38511061 (28.247165 vs 0.518293), 77343760 (13.374432 vs 0.397554) and 370037727 (30.0 vs 0.105932). None of the six was a harmonic of its star's recorded period.
+All 38 stars have an analyzed row; the last two were filled by an open-items pass (265487565's sweep signal is weak outright, false-alarm probability 0.87; 149216532's near-exactly-two-times candidate loses to its recorded period by 10.6 BIC). The first pass resolved six as real differs: 350953826 (pick 18.288603 d vs recorded 0.489189 d), 309658011 (15.0 vs 0.778927), 197571048 (13.708280 vs 0.582766), 38511061 (28.247165 vs 0.518293), 77343760 (13.374432 vs 0.397554) and 370037727 (30.0 vs 0.105932). None was a harmonic of its star's recorded period.
 
 ## The follow-up checks
 
-Four checks exist and do not agree everywhere.
+70-day scan (ext_scan.py): 370037727's ~60 d hint is refuted outright (best pick 26.656 d, runner-up exactly half of it, amplitude ratio 1.09); back to inconclusive.
 
-70-day scan (ext_scan.py): scanning 370037727 to a 70 d cap across all 10 sectors refutes its ~60 d hint outright. The best fold pick lands at 26.656 d with the runner-up at exactly half of it and an amplitude ratio of just 1.09. The 30-day cap was not hiding a longer period; demoted back to inconclusive.
+Shape-aware fit (shape_fit.py): four model classes fitted at the recorded period, the pick and twice the pick, compared by BIC on full curves. On 197571048 and 77343760 every class scored best at the recorded period (delta-BIC 3.2 and 9.5), demoting both to contested. The evening redo reverses this (below). The eclipse-box fits are empty on every row.
 
-Shape-aware fit (shape_fit.py): on the two sinusoid dissenters, four model classes (sinusoid, two-harmonic, eclipse-box, 24-bin step profile) were fitted at the recorded period, the pick and twice the pick, compared by BIC on full concatenated curves. On 197571048 every class scores best at the recorded period (sinusoid delta-BIC 3.2 in its favor); on 77343760 the same, at 9.5. The eclipse-box fits are empty (best depths ~1e-5). Both demote to contested: the full-curve models contradict their fold-consistency resolution.
+Scoring fix (nanfix): the fold-amplitude scorer's 20 fixed phase bins let one empty bin return a NaN that silently failed eight rows including 25065358. After the fix a rerun promoted 25065358: pick 16.219972 d vs recorded 0.522171, amplitude ratio 1.99, consistent in 0.8 of 10 sectors.
 
-Scoring fix (nanfix): the fold-amplitude scorer used 20 fixed phase bins, and one empty bin returned a NaN that poisoned the score, silently failing eight rows including 25065358. After the fix, a rerun promoted 25065358: best pick 16.219972 d vs recorded 0.522171, amplitude ratio 1.99, consistent in 0.8 of 10 sectors, no harmonic relation.
+## Evening redo: the two contested rows flip to real (18:00 IST)
+
+QUALITY==0 mask only, pooled across re-pulled QLP sectors, shuffle control (20 seeds, per-sector permutation), shape-aware BIC with a 24-bin step allowed at the pick; run on the Wajo workspace while fo-work2 sat in its free-plan cooldown. TIC 197571048: pick 13.70828 d amplitude 0.00479 vs null 0.000725 +/- 0.00016, +25.4 sigma, REAL; the recorded period sits at -2.4 sigma, below the null. TIC 77343760: pick 13.374432 d amplitude 0.001861 vs 0.000242 +/- 0.00005, +33.0 sigma, REAL; recorded +4.2 sigma, marginal. BIC: step24_pick beats sin_rec by 1766 and 1303. The earlier sin-only reconcile lost because the model family could not draw the signal shape. Caveat: per-sector fold amplitudes at q0 are degenerate for sparse sectors, so the verdict rests on pooled shuffle and pooled BIC only.
+
+## Controls (19:00-20:00 IST)
+
+309658011 demoted: an independent argmax-phase coherence control over 10 mid-block sectors puts R(25.89 d) at 0.062, below its own null (p=0.95 reversed); no period from 0.779 d to 30 d is coherent, and the 15.0 d pick itself is not (R 0.295 vs null 0.276). With the Gaia DR3 RRAB 1.23 arcmin away and one unrepeated 19% dip, still-inconclusive.
+
+Per-sector argmax coherence at all five surviving picks, 4 re-pulled QLP sectors each: nothing coherent anywhere (197571048 antipodal-paired, R=0.0; 77343760 p>=0.56; 350953826 p=0.55-0.83; 38511061 p=0.21-0.80, pick near the 27.4 d sector window; 25065358 R=0.078, p=0.97). No coherence claim is made; the verdicts rest on the pooled shuffle, the promotion rule and the four-check suite.
+
+Independent pooled per-sector-permutation shuffle across all five (QUALITY==0, 20 seeds): 197571048 +24.2 sigma (replicates the 18:00 +25.4 from the other implementation), 77343760 +21.3, 350953826 +38.4, 38511061 +44.1, 25065358 +16.5. All five carry pooled support. Open flag: 197571048's pick/2 6.85414 d is also +30.6 sigma, matching the antipodal pattern, so 13.70828 d may be the 2x harmonic of a ~6.85 d fundamental; left open, both periods carry real pooled structure.
 
 ## Where this lands
 
-Four stars survive every check: 350953826, 309658011, 38511061 and 25065358. Two stay contested: 197571048 and 77343760. All four survivors pass both legs of the pipeline's pre-registered promotion rule: a single-provenance multi-sector fold reproduces each pick, and the full-curve four-model comparison fitted at the recorded period, the pick and twice the pick scores best at the pick on all four. The first bar alone over-resolves.
+Five resolved-differs: 350953826 (18.288603 d), 25065358 (16.219972 d), 38511061 (28.247165 d), 197571048 (13.708280 d), 77343760 (13.374432 d), each against its recorded period. 309658011 and 370037727 back to inconclusive; every other row of the 38 stays inconclusive. Open question: 197571048's fundamental, 13.708 d or 6.854 d.
 
-Results: results/recheck_final.json, fit_check.json, model_fit.json, ext_scan.json, shape_fit.json, nanfix_rows.json, shape_fit_survivors.json (all on fo-work2).
+Results: recheck_final.json, fit_check.json, model_fit.json, ext_scan.json, shape_fit.json, nanfix_rows.json, shape_fit_survivors.json, surv_shuffle_control_p3.json (fo-work2); contested_qmask.json, tic309658011_25d_coh_control.json, coh4_contested.json, coh4b_period_family.json, coh_rest_resolved.json, pooled_shuf4.json, coh_25065358.json (fo-work results/, mirrored to fo-work2).
 
-VSX cross-check, corrected on the fo-work2 replication: 07:40's query form broke on negative declinations, returning empty cones. Re-run at 2 arcmin: TIC 350953826, 38511061, 25065358 remain VSX-novel; TIC 309658011 is not, a Gaia DR3 RRAB (0.56533 d) 1.23 arcmin away. The neighbor carries no signal in the target flux (like-for-like recheck) and does not explain the 15.0 d pick, which keeps a 6x amplitude edge over the recorded period; S31's outlier is one 0.5-day ~19% dip, unrepeated in 10 sectors. Controls recovered (results/vsx_cfa_final.json, vsx_fowork2_rm2.json).
+VSX cross-check (2 arcmin cones, fixed query): 350953826, 38511061 and 25065358 remain VSX-novel; 309658011 is the RRAB above. The neighbor carries no signal in the target flux; S31's outlier is one 0.5-day ~19% dip, unrepeated in 10 sectors. Controls recovered (vsx_cfa_final.json, vsx_fowork2_rm2.json).
