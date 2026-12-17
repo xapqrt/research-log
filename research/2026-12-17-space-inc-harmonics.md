@@ -12,7 +12,7 @@ All 38 stars have an analyzed row. The last two were filled by an open-items pas
 
 ## The follow-up checks
 
-Four checks exist, and they do not agree everywhere.
+Four checks exist and do not agree everywhere.
 
 70-day scan (ext_scan.py): scanning 370037727 to a 70 d cap across all 10 sectors refutes its ~60 d hint outright. The best fold pick lands at 26.656 d with the runner-up at exactly half of it and an amplitude ratio of just 1.09. The 30-day cap was not hiding a longer period; demoted back to inconclusive.
 
@@ -26,4 +26,4 @@ Four stars survive every check: 350953826, 309658011, 38511061 and 25065358. Two
 
 Results: results/recheck_final.json, fit_check.json, model_fit.json, ext_scan.json, shape_fit.json, nanfix_rows.json, shape_fit_survivors.json (all on fo-work2).
 
-VSX cross-check, corrected on the fo-work2 replication: 07:40's query form broke on negative declinations, returning empty cones. Re-run at 2 arcmin: TIC 350953826, 38511061, 25065358 remain VSX-novel; TIC 309658011 is not, a Gaia DR3 RRAB (0.56533 d) 1.23 arcmin away. The neighbor carries no signal in the target flux (like-for-like recheck) and does not explain the 15.0 d pick, which keeps a 6x amplitude edge over the recorded period; S31's outlier is one deep dip, not periodicity. Controls recovered (results/vsx_cfa_final.json, vsx_fowork2_rm2.json).
+VSX cross-check, corrected on the fo-work2 replication: 07:40's query form broke on negative declinations, returning empty cones. Re-run at 2 arcmin: TIC 350953826, 38511061, 25065358 remain VSX-novel; TIC 309658011 is not, a Gaia DR3 RRAB (0.56533 d) 1.23 arcmin away. The neighbor carries no signal in the target flux (like-for-like recheck) and does not explain the 15.0 d pick, which keeps a 6x amplitude edge over the recorded period; S31's outlier is one 0.5-day ~19% dip, unrepeated in 10 sectors. Controls recovered (results/vsx_cfa_final.json, vsx_fowork2_rm2.json).
