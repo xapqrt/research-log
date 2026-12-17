@@ -12,7 +12,7 @@ Pooling the day's empirical floors:
 
 - TESS (the source data): pooled shuffle detects all five resolved picks at 16.5 to 44 sigma; the picks are 0.0012 to 0.0048 fold amp (1 to 5 mmag) against TESS pooled nulls near 0.0002 to 0.0007.
 - ASAS-SN: 3-sigma empirical floor 0.0151 to 0.0212 fold amp (15 to 21 mmag), roughly an order of magnitude above the picks, so its null is expected, not evidence against.
-- NEOWISE: the RR Lyrae control peaks at LS power 0.545 (fold amp 0.401 mag) while the three targets top out at 0.058, 0.089 and 0.029 with fold amps 0.007 to 0.023 mag; a seeded null on the NEOWISE light curves is converting that gap to a z score (first attempt failed on query syntax, rerun on the validated route, result next fire).
+- NEOWISE: the RR Lyrae control peaks at LS power 0.545 (fold amp 0.401 mag) while the three targets top out at 0.058, 0.089 and 0.029 with fold amps 0.007 to 0.023 mag; the seeded null on the NEOWISE light curves finished on the validated route after two script bugs: pick z +0.71, +0.04 and -0.48, all far below 3 sigma, so NEOWISE joins ASAS-SN as an expected null.
 - ZTF: no on-target photometry for any of the three stars, so it sets no floor at all.
 - Gaia DR3 epoch photometry: unreachable this week (empty DataLink tables even for the control), so it sets no floor either.
 
@@ -20,4 +20,4 @@ Pooling the day's empirical floors:
 
 No instrument reachable for free is sensitive to millimagnitude long periods at these stars. The nulls are sensitivity floors, not refutations, and the five resolved-differ picks (350953826, 25065358, 38511061, 197571048, 77343760) stand as TESS-supported and independently-unconfirmed. Confirming or killing them now needs sub-mmag photometry, which is outside what the free surveys offer; the open question from the harmonics note (197571048's fundamental, 13.708 d or 6.854 d) stays open for the same reason.
 
-Results: instrument_sensitivity_budget.json (both VMs), asas_sig_control.json (fo-work2 + fo-work), neowise_crosscheck.json (fo-work2), neowise_sensitivity_null.json (fo-work2, rerunning).
+Results: instrument_sensitivity_budget.json (both VMs), asas_sig_control.json (fo-work2 + fo-work), neowise_crosscheck.json (fo-work2), neowise_sensitivity_null.json (fo-work2, final).
