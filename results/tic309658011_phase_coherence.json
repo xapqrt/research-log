@@ -1,0 +1,157 @@
+{
+ "files": 10,
+ "periods": {
+  "15.0": {
+   "n_sectors": 10,
+   "top6": [
+    {
+     "sector": "0031",
+     "phase_max": 0.775,
+     "amp": 0.02047
+    },
+    {
+     "sector": "0010",
+     "phase_max": 0.575,
+     "amp": 0.00533
+    },
+    {
+     "sector": "0008",
+     "phase_max": 0.025,
+     "amp": 0.00353
+    },
+    {
+     "sector": "0009",
+     "phase_max": 0.075,
+     "amp": 0.002
+    },
+    {
+     "sector": "0030",
+     "phase_max": 0.025,
+     "amp": 0.00194
+    },
+    {
+     "sector": "0013",
+     "phase_max": 0.225,
+     "amp": 0.00129
+    }
+   ],
+   "R_top6": 0.385,
+   "phi_top6": 0.022,
+   "shuffle_p": 0.64058
+  },
+  "0.7789266030250963": {
+   "n_sectors": 10,
+   "top6": [
+    {
+     "sector": "0029",
+     "phase_max": 0.325,
+     "amp": 0.00061
+    },
+    {
+     "sector": "0030",
+     "phase_max": 0.525,
+     "amp": 0.00042
+    },
+    {
+     "sector": "0031",
+     "phase_max": 0.125,
+     "amp": 0.00041
+    },
+    {
+     "sector": "0013",
+     "phase_max": 0.825,
+     "amp": 0.00031
+    },
+    {
+     "sector": "0008",
+     "phase_max": 0.675,
+     "amp": 0.0003
+    },
+    {
+     "sector": "0007",
+     "phase_max": 0.325,
+     "amp": 0.00029
+    }
+   ],
+   "R_top6": 0.218,
+   "phi_top6": 0.431,
+   "shuffle_p": 0.86654
+  },
+  "25.89": {
+   "n_sectors": 10,
+   "top6": [
+    {
+     "sector": "0031",
+     "phase_max": 0.775,
+     "amp": 0.00748
+    },
+    {
+     "sector": "0010",
+     "phase_max": 0.675,
+     "amp": 0.00454
+    },
+    {
+     "sector": "0008",
+     "phase_max": 0.775,
+     "amp": 0.00299
+    },
+    {
+     "sector": "0030",
+     "phase_max": 0.775,
+     "amp": 0.00235
+    },
+    {
+     "sector": "0009",
+     "phase_max": 0.775,
+     "amp": 0.00175
+    },
+    {
+     "sector": "0029",
+     "phase_max": 0.575,
+     "amp": 0.0014
+    }
+   ],
+   "R_top6": 0.891,
+   "phi_top6": 0.729,
+   "shuffle_p": 0.09293
+  },
+  "13.374": {
+   "n_sectors": 10,
+   "top6": [
+    {
+     "sector": "0031",
+     "phase_max": 0.575,
+     "amp": 0.00764
+    },
+    {
+     "sector": "0010",
+     "phase_max": 0.725,
+     "amp": 0.00628
+    },
+    {
+     "sector": "0005",
+     "phase_max": 0.825,
+     "amp": 0.00189
+    },
+    {
+     "sector": "0009",
+     "phase_max": 0.025,
+     "amp": 0.0018
+    },
+    {
+     "sector": "0008",
+     "phase_max": 0.775,
+     "amp": 0.00171
+    },
+    {
+     "sector": "0030",
+     "phase_max": 0.625,
+     "amp": 0.00169
+    }
+   ],
+   "R_top6": 0.646,
+   "phi_top6": 0.744,
+   "shuffle_p": 0.28383
+  }
+ }
+}
