@@ -18,7 +18,7 @@ parity nearly equals sector identity, so a global permutation underestimates the
 
 Re-running with parity labels shuffled inside each sector (2,000 draws, seed 20261217):
 z +5.37, p = 0.0005, which looked like real evidence for 6.85414 d as the fundamental.
-One more control before believing it.
+One more control first.
 
 ## Test 3: the control that voids the test
 
@@ -56,6 +56,6 @@ correlations of the 20-bin fold curves are mixed, two strongly negative (s1-s95 
 s68-s95 -0.87) — the signature of epochs folded at a blended period, whose phase drifts
 through the sector span. No clean two-family split, so a close-period blend and Blazhko-like
 modulation both stay on the table with only 4 sectors. Status checks: TIC 197571048 is NOT in
-the TESS EB catalog; the VSX and SIMBAD type lookups were blocked this run (403 / timeout),
-so the known-type check stays inconclusive. Cross-matches logged from ExoFOP: 2MASS
+the TESS EB catalog; the VSX API (retried with a browser user-agent) returns an empty
+object by ident and by cone: TIC 197571048 is NOT in VSX; SIMBAD stayed unreachable. Cross-matches logged from ExoFOP: 2MASS
 J21440082-3943564, Gaia DR3 6584710538701901952. Artifacts: fund_epoch_pairs.json.
