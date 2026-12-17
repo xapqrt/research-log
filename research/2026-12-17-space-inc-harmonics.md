@@ -1,6 +1,6 @@
-# Inconclusive harmonics, closed: 37 stars re-folded, three recorded periods fail every test
+# Inconclusive harmonics, closed: 38 stars re-folded, four recorded periods fail every test
 
-The Dec 16 recheck of all 77 sweep-flagged periods settled most of them, but 38 stayed inconclusive. A sharper harmonics-based test then closed on 37 of the 38, and two follow-up checks have now pruned its own winners: of six stars that first resolved as "real differs", three survive every test run since.
+The Dec 16 recheck of all 77 sweep-flagged periods settled most of them, but 38 stayed inconclusive. A sharper harmonics-based test has now closed on all 38, and follow-up checks pruned its own winners: of six stars that first resolved as "real differs", four survive every test run since, two are contested, and the rest stay inconclusive.
 
 ## The test
 
@@ -8,20 +8,20 @@ For each star the candidates are the recorded period and each sector's own best 
 
 ## The results
 
-Thirty-seven of the 38 stars have an analyzed row. The first pass resolved six as real differs: 350953826 (pick 18.288603 d vs recorded 0.489189 d), 309658011 (15.0 vs 0.778927), 197571048 (13.708280 vs 0.582766), 38511061 (28.247165 vs 0.518293), 77343760 (13.374432 vs 0.397554) and 370037727 (30.0 vs 0.105932). None of the six was a harmonic of its star's recorded period. Thirty-one stayed inconclusive, mostly missing the 1.3x amplitude bar; TIC 149216532 is the notable near-miss (its best candidate is almost exactly twice its recorded period with perfect sector consistency, but the ratio sits under the bar). TIC 265487565 has no analyzed row and stays open.
+All 38 stars have an analyzed row. The last two were filled by an open-items pass: 265487565's sweep signal is weak outright (best fold pick 0.042 d, amplitude 1024 ppm, false-alarm probability 0.87), and 149216532's near-exactly-two-times candidate loses to its recorded period by 10.6 BIC in a shape-aware fit. The first pass resolved six as real differs: 350953826 (pick 18.288603 d vs recorded 0.489189 d), 309658011 (15.0 vs 0.778927), 197571048 (13.708280 vs 0.582766), 38511061 (28.247165 vs 0.518293), 77343760 (13.374432 vs 0.397554) and 370037727 (30.0 vs 0.105932). None of the six was a harmonic of its star's recorded period.
 
-## The follow-up checks, and the three demotions
+## The follow-up checks
 
 Four checks now exist, and they do not agree everywhere.
 
-Fold shape (fit_check.py): the winning pick out-folds the recorded period on every star, 2.07x to 9.14x. Sinusoid-plus-constant BIC (model_fit.py): sides with the pick on four stars, with the recorded period on two (197571048, 77343760), and flagged 370037727's 30-day pick as cap-bound, pointing at a ~60 d period.
+70-day scan (ext_scan.py): scanning 370037727 out to a 70 d cap across all 10 sectors refutes its ~60 d hint outright. The best fold pick lands at 26.656 d with the runner-up at exactly half of it and an amplitude ratio of just 1.09. The 30-day cap was not hiding a longer period; demoted back to inconclusive.
 
-70-day scan (ext_scan.py): scanning 370037727 out to a 70 d cap across all 10 sectors refutes that hint outright. No dominant long pick exists: the best fold pick lands at 26.656 d with the runner-up at exactly half of it and an amplitude ratio of just 1.09, at 0.8 sector consistency. The 30-day cap was not hiding a 60-day period; the pick is not cap-bound, it is not supported. Demoted back to inconclusive.
+Shape-aware fit (shape_fit.py): on the two sinusoid dissenters, four model classes (sinusoid, two-harmonic, eclipse-box, 24-bin step profile) were fitted at the recorded period, the pick and twice the pick, compared by BIC on full concatenated curves. On 197571048 every class scores best at the recorded period (sinusoid delta-BIC 3.2 in its favor); on 77343760 the same, at 9.5. The eclipse-box fits are empty on both stars (best depths ~1e-5). Both demote to contested: their fold-consistency resolution is contradicted by every full-curve model.
 
-Shape-aware fit (shape_fit.py): on the two sinusoid dissenters, four model classes (sinusoid, two-harmonic, eclipse-box, 24-bin step profile) were fitted at the recorded period, the pick and twice the pick, compared by BIC on full concatenated curves. On 197571048 every class scores best at the recorded period (sinusoid delta-BIC 3.2 in the recorded period's favor); on 77343760 the same, at 9.5. The eclipse-box fits are empty on both stars (best depths ~1e-5), so no eclipse is hiding under the long picks either. Both demote: their fold-consistency resolution is contested by every full-curve model.
+Scoring fix (nanfix): the fold-amplitude scorer used 20 fixed phase bins, and one empty bin returned a NaN that poisoned the score, silently failing eight rows including 25065358. After the fix, a rerun promoted 25065358: best pick 16.219972 d vs recorded 0.522171, amplitude ratio 1.99, consistent in 0.8 of 10 sectors, no harmonic relation.
 
 ## Where this lands
 
-Three stars survive all four checks: 350953826, 309658011 and 38511061. That is the honest shortlist from the 38, down from six an hour earlier, and it sharpens the pipeline's pre-registered promotion rule: a scan candidate is promotable only when a single-provenance multi-sector fold reproduces its period AND a full-curve model comparison at that period beats the recorded one. The first bar alone over-resolves.
+Four stars survive every check: 350953826, 309658011, 38511061 and 25065358. Two stay contested: 197571048 and 77343760. All four survivors pass both legs of the pipeline's pre-registered promotion rule: a single-provenance multi-sector fold reproduces each pick, and the full-curve four-model comparison fitted at the recorded period, the pick and twice the pick scores best at the pick on all four. The first bar alone over-resolves.
 
-Results: results/recheck_final.json, fit_check.json, model_fit.json, ext_scan.json, shape_fit.json (all on fo-work2).
+Results: results/recheck_final.json, fit_check.json, model_fit.json, ext_scan.json, shape_fit.json, nanfix_rows.json, shape_fit_survivors.json (all on fo-work2).
