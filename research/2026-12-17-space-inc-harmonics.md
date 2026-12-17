@@ -26,4 +26,4 @@ Four stars survive every check: 350953826, 309658011, 38511061 and 25065358. Two
 
 Results: results/recheck_final.json, fit_check.json, model_fit.json, ext_scan.json, shape_fit.json, nanfix_rows.json, shape_fit_survivors.json (all on fo-work2).
 
-VSX cross-check (07:40 IST): catalog status of the 4 resolved-differs stars via the CDS B/vsx mirror (vizier.cfa.harvard.edu asu-tsv cone search, 2 arcmin; controls RR Lyr 0.5668 d and del Cep 5.3663 d both recovered at their true positions). No catalogued variable within 2 arcmin of any of the four: if the new periods are real, all four are VSX-novel candidates. CDS direct is unreachable from fo-work2; the query ran from the workspace egress (results/vsx_cfa_final.json).
+VSX cross-check, corrected on the fo-work2 replication: the 07:40 query form broke on negative declinations, returning empty cones for all four while positive-dec controls passed. Re-run with a 2 arcmin cone: TIC 350953826, 38511061, 25065358 remain VSX-novel; TIC 309658011 is not, a Gaia DR3 RRAB (P 0.56533 d) sits 1.23 arcmin away. Controls RR Lyr 0.5668 d and del Cep 5.3663 d recovered (results/vsx_cfa_final.json, vsx_fowork2_rm2.json).
