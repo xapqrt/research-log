@@ -48,3 +48,15 @@ sector-level periods pair across epochs?) and a VSX check for known Blazhko RR L
 band. Artifacts: results/fund_odd_even.json, fund_odd_even_v2.json, fund_fold_shape.json,
 fund_epoch_check.json (fo-work2), scripts fund_test.py / fund_test_v2.py / fund_v3.py /
 fund_v4.py.
+
+## Sector-pairing follow-up (22:20 IST fire)
+
+Refining each sector's peak in a 13.0-14.2 d window: 13.326, 13.956, 13.491 and 13.958 d,
+with fold amplitudes at the pooled pick spanning 4.4x (0.0024 to 0.0108). Pair-wise
+correlations of the 20-bin fold curves are mixed, two strongly negative (s1-s95 -0.91,
+s68-s95 -0.87) — the signature of epochs folded at a blended period, whose phase drifts
+through the sector span. No clean two-family split, so a close-period blend and Blazhko-like
+modulation both stay on the table with only 4 sectors. Status checks: TIC 197571048 is NOT in
+the TESS EB catalog; the VSX and SIMBAD type lookups were blocked this run (403 / timeout),
+so the known-type check stays inconclusive. Cross-matches logged from ExoFOP: 2MASS
+J21440082-3943564, Gaia DR3 6584710538701901952. Artifacts: fund_epoch_pairs.json.
