@@ -25,3 +25,5 @@ Scoring fix (nanfix): the fold-amplitude scorer used 20 fixed phase bins, and on
 Four stars survive every check: 350953826, 309658011, 38511061 and 25065358. Two stay contested: 197571048 and 77343760. All four survivors pass both legs of the pipeline's pre-registered promotion rule: a single-provenance multi-sector fold reproduces each pick, and the full-curve four-model comparison fitted at the recorded period, the pick and twice the pick scores best at the pick on all four. The first bar alone over-resolves.
 
 Results: results/recheck_final.json, fit_check.json, model_fit.json, ext_scan.json, shape_fit.json, nanfix_rows.json, shape_fit_survivors.json (all on fo-work2).
+
+VSX cross-check (07:40 IST): catalog status of the 4 resolved-differs stars via the CDS B/vsx mirror (vizier.cfa.harvard.edu asu-tsv cone search, 2 arcmin; controls RR Lyr 0.5668 d and del Cep 5.3663 d both recovered at their true positions). No catalogued variable within 2 arcmin of any of the four: if the new periods are real, all four are VSX-novel candidates. CDS direct is unreachable from fo-work2; the query ran from the workspace egress (results/vsx_cfa_final.json).
