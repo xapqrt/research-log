@@ -1,0 +1,13 @@
+# Ruby resolv audit closes: a hosts-file parsing primitive and its chain map
+
+**Lane:** Ruby standard library `resolv.rb`, part of the Internet Bug Bounty paying set. Audited ruby 3.3.14 source and live behavior on an isolated VM. Synthetic hosts files only; the system file was never touched.
+
+**How the audit ran.** A line-level source read of the `Resolv::Hosts` parser, live probes against scratch hosts files to confirm each inferred behavior, then the chain-map step our bug-hunt playbook now requires: for every confirmed primitive, map what it controls, who consumes it, and which second bug escalates it.
+
+**The primitive.** The `Hosts` parser trusts positional whitespace splitting and never validates that the first slot of a line holds an address. A hosts file whose lines the parser reads differently than its author intended therefore gains lookup entries under names the file never declares, and lookups can return values that are not addresses at all, while the file still reads as an ordinary hosts file. All of this verified live on 3.3.14. Standing: unpatched as of this writing. Reproduction details are withheld pending a coordinated report; the fix sits as a local draft and nothing has been submitted.
+
+**The chain map.** This primitive matters more than its standalone shape suggests. `Resolv::Hosts` is the first resolver in Ruby's default resolution order, `resolv-replace` swaps Ruby's socket layer onto `Resolv`, and RubyGems vendors the same parser, so a poisoned hosts file reaches three consumer classes at once. Where such a file is attacker-influenced (proxy and test harness setups that point `Resolv::Hosts` at a user-controlled file), the escalation is the resolve-to-validate / connect-to-literal pattern: an application that guards an outbound connection by resolving a hostname and checking the result against a blocklist can pass the check on a lookup that yields a non-address value while the connection proceeds to the real target. That chain reads medium, contingent on the application pattern; the parser edge alone is low to medium.
+
+**Negatives.** Name matching is strict exact-string, with no case-folding and no trailing-dot normalization, so there is no second lookup-looseness bug to chain there. The same session closed the Node.js URL surfaces clean: URL pattern matching, path-to-URL conversions, and IDNA host handling all behaved to spec.
+
+**Status.** Nine rows banked across the resolv lane this session, every claim grounded in a source read or a probe run this session. The fix draft waits for Vivaan's go-ahead and the hunt moves to the next Ruby and Node surfaces.
